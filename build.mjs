@@ -1,6 +1,7 @@
 /* Générateur de site statique — sans dépendance externe.
    Agrège la configuration, la mise en page et les pages, puis écrit dist/. */
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { basename } from "node:path";
 import { layout } from "./src/layout.mjs";
 import { site, nav, zones, methodes } from "./src/config.mjs";
 
@@ -25,7 +26,16 @@ if (badOg.length) throw new Error("Image d'aperçu introuvable :\n  " + badOg.jo
 
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
-await cp("public", "dist", { recursive: true });
+/* Les fichiers préfixés d'un souligné sont des outils de développement :
+   ils n'ont rien à faire dans le site publié. */
+await cp("public", "dist", {
+  recursive: true,
+  filter: (src) => !basename(src).startsWith("_"),
+});
+
+/* Sans ce fichier, GitHub Pages passe le dossier à Jekyll, qui écarte
+   notamment tout ce dont le nom commence par un souligné. */
+await writeFile("dist/.nojekyll", "");
 
 for (const page of pages) {
   const file = out(page.path);
@@ -50,13 +60,24 @@ ${pages.map(p => `  <url>
 </urlset>
 `);
 
-/* ---- robots.txt ---- */
-await writeFile("dist/robots.txt",
-`User-agent: *
+/* ---- robots.txt ----
+   Tant que `site.indexable` vaut false, l'exploration est refusée et le plan
+   du site n'est pas annoncé : le site reste invisible des moteurs. */
+await writeFile("dist/robots.txt", site.indexable
+? `User-agent: *
 Allow: /
 
 Sitemap: ${site.origin}/sitemap.xml
+`
+: `# Site en préparation : exploration interdite jusqu'au lancement.
+User-agent: *
+Disallow: /
 `);
+
+/* ---- CNAME ----
+   Ce fichier, à la racine du dossier publié, indique à GitHub Pages le
+   domaine personnalisé à servir. */
+if (site.customDomain) await writeFile("dist/CNAME", site.customDomain + "\n");
 
 /* ---- favicon ----
    Le pictogramme officiel sert d'icône : plus de monogramme inventé.

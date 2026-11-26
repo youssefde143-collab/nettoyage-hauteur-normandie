@@ -37,7 +37,7 @@ mentions légales et les données structurées `LocalBusiness`.
 | **Autorisations drone et qualifications hauteur** | non publié | Intitulés exacts non vérifiés. La page « À propos » et les mentions légales indiquent qu'ils sont communiqués sur demande. |
 | **Logo** | `brand.logoSrc` | Un mot-signe typographique est composé en attendant. Renseigner le chemin d'une image le remplace partout. |
 | **Photographies de chantiers** | voir § 5 | Emplacements réservés en place, jamais remplis par une image d'illustration. |
-| **Nom de domaine** | `site.origin` | Actuellement l'adresse GitHub Pages. |
+| **Nom de domaine** | — | `cleanvitreservice.com` acquis le 26 novembre 2026. Bascule décrite au § 7. |
 | **Service de vérification des codes de parrainage** | `parrainage.endpoint` | Voir la section 4 ci-dessous. Sans lui, aucun code ne peut être déclaré valide par le site. |
 | **Règles de l'offre de parrainage** | — | Durée de validité d'un code, cumul éventuel avec une autre offre, nombre de filleuls par parrain. Non publiées faute d'arbitrage. |
 
@@ -219,17 +219,98 @@ que les chemins dans `brand.logo`.
 
 ---
 
-## 7. Publication
+## 7. Domaine cleanvitreservice.com
+
+### Hébergement constaté
+
+| | |
+|---|---|
+| Dépôt | `youssefde143-collab/nettoyage-hauteur-normandie` (public, compte personnel) |
+| Source Pages | branche `main`, dossier `/docs`, type « legacy » |
+| Adresse actuelle | `https://youssefde143-collab.github.io/nettoyage-hauteur-normandie/` |
+| Domaine personnalisé | aucun (`cname: null`) à ce jour |
+| HTTPS forcé | activé |
+| Registraire | Namecheap, BasicDNS (`dns1/dns2.registrar-servers.com`) |
+
+### Ce que la génération produit désormais
+
+- `site.origin` = `https://cleanvitreservice.com` : canoniques, aperçus
+  sociaux, données structurées et plan du site suivent automatiquement.
+- `dist/CNAME` contient le domaine : c'est ce fichier, une fois publié dans
+  `docs/`, qui déclare le domaine à GitHub Pages.
+- `dist/.nojekyll` empêche GitHub de passer le dossier à Jekyll.
+- `docs/` est désormais une copie de `dist/`, et non plus de `dist-partage/` :
+  les URL redeviennent des répertoires (`/parrainage/`) et correspondent enfin
+  aux canoniques. `scripts/build-artifact.mjs` ne sert plus qu'à produire une
+  maquette pour un hébergement en sous-dossier.
+- `site.indexable` commande l'ouverture aux moteurs : `false` aujourd'hui.
+
+### Ordre des opérations — à ne pas intervertir
+
+**1. Vérifier la propriété du domaine (GitHub, côté compte).**
+Photo de profil → **Settings** → **Pages** → **Add a domain** → saisir
+`cleanvitreservice.com` → **Add domain**. GitHub affiche alors un nom et une
+valeur de TXT. **Cette valeur est générée par GitHub et n'est accessible que
+là** : aucune API ne la fournit, elle ne peut pas être devinée.
+
+**2. Poser les enregistrements chez Namecheap** (voir le tableau ci-dessous),
+dont le TXT de l'étape 1.
+
+**3. Contrôler** : `node scripts/check-dns.mjs`. Tant que ce contrôle signale
+un point bloquant, ne pas passer à l'étape suivante.
+
+**4. Revenir sur GitHub cliquer « Verify »**, puis publier la bascule :
+
+```bash
+node build.mjs && rm -rf docs && cp -R dist docs && git add -A && git commit -m "Bascule sur le domaine" && git push
+```
+
+**5. Attendre le certificat**, puis cocher **Enforce HTTPS** dans
+Settings → Pages du dépôt. GitHub indique que l'option peut mettre jusqu'à
+24 h à devenir disponible.
+
+### Enregistrements DNS à créer chez Namecheap
+
+Domain List → cleanvitreservice.com → **Manage** → **Advanced DNS**.
+
+| Type | Host | Value | TTL |
+|---|---|---|---|
+| A Record | `@` | `185.199.108.153` | Automatic |
+| A Record | `@` | `185.199.109.153` | Automatic |
+| A Record | `@` | `185.199.110.153` | Automatic |
+| A Record | `@` | `185.199.111.153` | Automatic |
+| AAAA Record | `@` | `2606:50c0:8000::153` | Automatic |
+| AAAA Record | `@` | `2606:50c0:8001::153` | Automatic |
+| AAAA Record | `@` | `2606:50c0:8002::153` | Automatic |
+| AAAA Record | `@` | `2606:50c0:8003::153` | Automatic |
+| CNAME Record | `www` | `youssefde143-collab.github.io.` | Automatic |
+| TXT Record | `_github-pages-challenge-youssefde143-collab` | *valeur donnée par GitHub à l'étape 1* | Automatic |
+
+Valeurs relevées dans la documentation GitHub Pages, non devinées.
+
+**À ne pas toucher** : le TXT `v=spf1 include:spf.efwd.registrar-servers.com ~all`
+déjà présent sert à la redirection d'e-mails Namecheap.
+
+**Redirection www → racine** : aucune règle à créer. GitHub l'assure
+automatiquement dès lors que le domaine personnalisé est l'apex et que les
+deux jeux d'enregistrements existent.
+
+**Ne pas créer** de redirection d'URL Namecheap, ni d'enregistrement joker
+(`*`), ni de CNAME sur `@`.
+
+---
+
+## 8. Publication
 
 Le site est statique. Après modification :
 
 ```bash
-node build.mjs && node scripts/build-artifact.mjs && rm -rf docs && cp -R dist-partage docs && git add -A && git commit -m "Mise à jour" && git push
+node build.mjs && rm -rf docs && cp -R dist docs && git add -A && git commit -m "Mise à jour" && git push
 ```
 
 GitHub Pages republie en une à deux minutes.
 
-> La version publiée est actuellement en `noindex` (maquette). Pour
-> l'ouvrir aux moteurs de recherche, retirer la règle correspondante dans
-> `scripts/build-artifact.mjs` et rétablir un `robots.txt` autorisant
-> l'exploration.
+> **Ouverture aux moteurs de recherche.** Le site est en `noindex` et son
+> `robots.txt` interdit l'exploration. Un seul interrupteur :
+> `site.indexable` dans `src/config.mjs`. Le passer à `true`, régénérer,
+> publier — et seulement sur accord explicite du client.

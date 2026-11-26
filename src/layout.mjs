@@ -226,7 +226,7 @@ export function layout(page) {
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${canonical}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${site.indexable ? "index,follow,max-image-preview:large" : "noindex,nofollow"}">
 <meta name="theme-color" content="#050B14">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="${cur === "/" ? "website" : "article"}">
