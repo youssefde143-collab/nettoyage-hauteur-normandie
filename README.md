@@ -165,6 +165,22 @@ le portrait du dirigeant. Elles portent toutes la même mention
 « Emplacement réservé » et ne seront jamais comblées par une image
 d'illustration. Voir [INTEGRATION.md](INTEGRATION.md) § 5.
 
+## Domaine et indexation
+
+Le site vise `https://cleanvitreservice.com`. Deux réglages, tous deux dans
+`src/config.mjs` :
+
+- `site.customDomain` — déclenche l'écriture d'un fichier `CNAME` à la racine
+  du dossier publié. C'est lui qui déclare le domaine à GitHub Pages. **Ne pas
+  le publier avant que les enregistrements DNS existent**, sous peine de
+  rendre le site injoignable le temps de la propagation.
+- `site.indexable` — `false` : noindex sur toutes les pages et `robots.txt`
+  qui refuse l'exploration. À passer à `true` le jour du lancement, sur accord
+  du client.
+
+`node scripts/check-dns.mjs` dit si la bascule peut être publiée. La marche à
+suivre complète est dans [INTEGRATION.md](INTEGRATION.md) § 7.
+
 ## Parrainage
 
 L'offre tient dans un seul objet, `parrainage` dans `src/config.mjs` :

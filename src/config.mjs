@@ -92,8 +92,25 @@ export const parrainage = {
 };
 
 export const site = {
-  // Domaine actuel. À remplacer le jour où un nom de domaine propre est acquis.
-  origin: "https://youssefde143-collab.github.io/nettoyage-hauteur-normandie",
+  /* Domaine définitif. Toutes les URL canoniques, les aperçus sociaux, les
+     données structurées et le plan du site en découlent. */
+  origin: "https://cleanvitreservice.com",
+
+  /* Domaine personnalisé servi par GitHub Pages. Quand il est renseigné, la
+     génération écrit un fichier CNAME à la racine du dossier publié : c'est
+     ce fichier qui dit à GitHub Pages quel domaine servir.
+     ATTENTION : ne publier ce fichier qu'une fois les enregistrements DNS
+     en place, sinon le site devient injoignable le temps de la propagation. */
+  customDomain: "cleanvitreservice.com",
+
+  /* Ouverture aux moteurs de recherche.
+     `false` : les pages portent noindex,nofollow et le robots.txt interdit
+     toute exploration. C'est l'état voulu tant que le client n'a pas donné
+     son accord de lancement.
+     `true`  : indexation autorisée et plan du site déclaré dans robots.txt.
+     Un seul interrupteur, à basculer le jour du lancement. */
+  indexable: false,
+
   locale: "fr_FR",
   lang: "fr",
 };
