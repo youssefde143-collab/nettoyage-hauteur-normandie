@@ -1440,3 +1440,6 @@ input#parrainage{text-transform:uppercase;letter-spacing:.08em;font-family:var(-
 .e404__t{font-family:var(--f-display);font-size:var(--t-h4);font-weight:500;letter-spacing:-.022em}
 .e404__d{font-size:var(--t-small);color:var(--c-prose);line-height:1.5}
 .e404__it:hover .e404__t{color:var(--blue-deep)}
+
+/* Bouton d'envoi neutralisé : l'état doit se voir, pas seulement s'appliquer. */
+.btn[disabled]{opacity:.55;cursor:default;pointer-events:none}

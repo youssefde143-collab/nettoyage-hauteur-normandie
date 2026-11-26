@@ -531,8 +531,29 @@
       recap.hidden = L.length === 0;
     };
 
+    /* Garde contre le double envoi. Un visiteur qui ne voit rien se passer
+       reclique : sans verrou, l'entreprise reçoit deux fois la même demande,
+       ou le logiciel de messagerie s'ouvre deux fois. Le bouton est donc
+       neutralisé dès le premier clic, et seul un échec le rend à nouveau
+       disponible. */
+    let envoiEnCours = false;
+    const libelleEnvoi = bSend.textContent;
+    const verrouiller = (texte) => {
+      envoiEnCours = true;
+      bSend.disabled = true;
+      bSend.setAttribute("aria-busy", "true");
+      bSend.textContent = texte;
+    };
+    const deverrouiller = () => {
+      envoiEnCours = false;
+      bSend.disabled = false;
+      bSend.removeAttribute("aria-busy");
+      bSend.textContent = libelleEnvoi;
+    };
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (envoiEnCours) return;
       // Toutes les étapes sont revalidées : on ne peut pas envoyer un formulaire partiel.
       for (let i = 0; i < steps.length; i++) {
         if (!validateStep(i)) {
@@ -568,14 +589,17 @@
           "Il ne reste qu'à l'envoyer — et à y joindre vos photographies si vous en avez. " +
           (tronque ? "Votre description étant longue, elle a été abrégée dans l'e-mail : complétez-la avant l'envoi. " : "") +
           `Si rien ne s'ouvre, écrivez directement à <a href="mailto:${to}">${to}</a> ou appelez le ${form.dataset.tel || ""}.`);
+        /* Le logiciel de messagerie peut ne pas s'ouvrir — bloqué, absent,
+           ou simplement lent. On neutralise le bouton le temps que la
+           fenêtre apparaisse, puis on le rend : le visiteur doit pouvoir
+           réessayer, sans pouvoir déclencher dix ouvertures d'affilée. */
+        verrouiller("Message préparé");
+        setTimeout(deverrouiller, 6000);
         window.location.href = lien;
         return;
       }
 
-      const submit = bSend;
-      submit.setAttribute("aria-busy", "true");
-      const label = submit.textContent;
-      submit.textContent = "Envoi en cours…";
+      verrouiller("Envoi en cours…");
       try {
         const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -584,12 +608,13 @@
         show(0);
         report("ok", "Votre demande a bien été envoyée",
           "Nous revenons vers vous sous 30 minutes, selon disponibilité.");
+        /* Envoi abouti : le bouton reste neutralisé, le formulaire est vide.
+           Rien à renvoyer. */
+        bSend.textContent = "Demande envoyée";
       } catch (err) {
         report("ko", "L'envoi a échoué",
           "Une erreur technique est survenue. Réessayez dans un instant, ou appelez-nous directement.");
-      } finally {
-        submit.removeAttribute("aria-busy");
-        submit.textContent = label;
+        deverrouiller();
       }
     });
   }
