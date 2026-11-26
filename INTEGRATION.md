@@ -245,7 +245,23 @@ que les chemins dans `brand.logo`.
   maquette pour un hébergement en sous-dossier.
 - `site.indexable` commande l'ouverture aux moteurs : `false` aujourd'hui.
 
-### Ordre des opérations — à ne pas intervertir
+### État — bascule effectuée le 26 novembre 2026
+
+| | |
+|---|---|
+| Domaine servi | `cleanvitreservice.com` |
+| Propriété GitHub | **vérifiée** (`protected_domain_state: verified`) |
+| Certificat | Let's Encrypt, apex + www, valable jusqu'au 24 février 2027 |
+| HTTPS forcé | **activé** |
+| www → racine | redirection 301 automatique, chemin conservé |
+| http → https | redirection 301 |
+| Ancienne adresse github.io | redirige en 301 vers le domaine |
+| Indexation | **toujours fermée** — `site.indexable` à `false` |
+
+Le renouvellement du certificat est automatique tant que les enregistrements
+DNS restent en place.
+
+### Ordre des opérations — pour mémoire
 
 **1. Vérifier la propriété du domaine (GitHub, côté compte).**
 Photo de profil → **Settings** → **Pages** → **Add a domain** → saisir
