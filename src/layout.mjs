@@ -206,6 +206,9 @@ function jsonLd(page) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 }
 
+/* Une page d'erreur n'a pas d'URL canonique : elle répond à n'importe quelle
+   adresse inconnue. En déclarer une reviendrait à dire aux moteurs que tous
+   ces chemins sont la même page légitime. */
 export function layout(page) {
   const cur = page.path;
   const canonical = site.origin + cur;
@@ -225,7 +228,7 @@ export function layout(page) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${canonical}">
+${page.path.endsWith(".html") ? "" : `<link rel="canonical" href="${canonical}">`}
 <meta name="robots" content="${site.indexable ? "index,follow,max-image-preview:large" : "noindex,nofollow"}">
 <meta name="theme-color" content="#050B14">
 <meta name="format-detection" content="telephone=no">
