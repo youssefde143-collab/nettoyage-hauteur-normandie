@@ -6,16 +6,12 @@ import { finalCta } from "../parts.mjs";
    la section est explicitement libellée comme une illustration des méthodes. */
 const shots = [
   ["real-01", "cordes vitres hauteur", "Travaux sur cordes", "Descente le long d'une façade vitrée", "Laveur de vitres descendant en rappel le long de la façade vitrée d'un immeuble", true],
-  ["real-12", "drone hauteur", "Drone", "Appareil en vol, conditions dégagées", "Drone professionnel en vol à la lumière dorée du soir", false],
   ["cordes-duo", "cordes vitres hauteur", "Travaux sur cordes", "Binôme sur immeuble de verre", "Deux techniciens cordistes descendant le long d'un bâtiment moderne en verre", false],
   ["facade-detail-3", "facades batiments", "Façades", "Mur-rideau en gradins", "Gratte-ciel contemporain à façade de verre en gradins", true],
-  ["real-02", "cordes facades hauteur", "Travaux sur cordes", "Façade exposée au climat marin", "Techniciens descendant en rappel la façade d'un bâtiment proche de l'océan", false],
   ["vitre-nettoyage", "vitres cordes", "Vitres", "Nettoyage de vitrages en hauteur", "Intervenants nettoyant les vitrages d'un bâtiment moderne en verre", false],
   ["real-04", "cordes hauteur", "Travaux en hauteur", "Progression depuis la toiture", "Intervenant suspendu par cordes sur le flanc d'un bâtiment", false],
   ["facade-reflets", "facades batiments", "Façades", "Façade courbe et réflexions", "Façade de verre courbe d'un bâtiment contemporain reflétant le ciel", true],
-  ["real-11", "drone", "Drone", "Vol stationnaire en approche", "Drone quadrirotor en vol stationnaire", false],
   ["secteur-industrie", "batiments", "Bâtiments professionnels", "Site industriel de grande emprise", "Bâtiment industriel de grande emprise sous un ciel dégagé", false],
-  ["real-07", "facades hauteur", "Façades", "Reprise d'une façade depuis un échafaudage", "Intervenants travaillant sur un échafaudage en façade", false],
   ["drone-pilote", "drone", "Drone", "Pilotage depuis le sol", "Opérateur pilotant un drone professionnel à l'aide de sa radiocommande", false],
   ["real-05", "vitres facades", "Vitres", "Traitement d'une façade claire", "Intervenant nettoyant la façade claire d'un bâtiment", false],
   ["secteur-bureaux", "batiments facades", "Bâtiments professionnels", "Immeuble tertiaire entièrement vitré", "Immeuble de bureaux contemporain à façade entièrement vitrée", true],
@@ -24,15 +20,27 @@ const shots = [
   ["cordes-equipe", "cordes vitres", "Travaux sur cordes", "Travail au contact sur vitrages", "Laveurs de vitres au travail sur un immeuble de grande hauteur", false],
   ["real-13", "facades batiments", "Façades", "Contre-plongée sur mur-rideau", "Vue en contre-plongée d'un immeuble de grande hauteur", false],
   ["verre-gouttes", "vitres", "Vitres", "Détail — surface vitrée après passage de l'eau", "Gouttelettes d'eau sur une surface vitrée", false],
-  ["real-08", "cordes hauteur", "Travaux en hauteur", "Descente sur structure de grande dimension", "Intervenant descendant en rappel une grande structure claire", false],
   ["real-15", "facades batiments", "Façades", "Détail de mur-rideau vitré", "Vue rapprochée de la façade vitrée d'un gratte-ciel", false],
   ["secteur-copropriete", "batiments facades", "Bâtiments professionnels", "Copropriété à balcons vitrés", "Immeuble d'habitation récent avec balcons vitrés reflétant le ciel", false],
   ["secteur-hotellerie", "batiments", "Bâtiments professionnels", "Établissement hôtelier", "Façade d'un établissement hôtelier comportant de nombreuses fenêtres", false],
+  ["perche-maison", "vitres particuliers", "Perche télescopique", "Nettoyage à la perche sur maison", "Intervenant nettoyant une fenêtre à la perche télescopique alimentée en eau", false],
+  ["vitrine-raclette", "vitres commerce", "Vitrines", "Vitrine commerciale à la raclette", "Nettoyage à la raclette de la vitrine vitrée d'un commerce", true],
+  ["perche-commerce", "vitres commerce", "Perche télescopique", "Devanture traitée depuis le sol", "Intervenant nettoyant une devanture vitrée à la perche depuis le trottoir", false],
+  ["solaire-brosse", "specialise", "Panneaux solaires", "Panneaux photovoltaïques", "Nettoyage de panneaux photovoltaïques à la brosse à manche long", false],
+  ["solaire-technicien", "specialise", "Panneaux solaires", "Contrôle après nettoyage", "Technicien casqué intervenant sur un champ de panneaux solaires", false],
+  ["verriere-nettoyage", "specialise hauteur", "Verrières", "Verrière inclinée", "Intervenant harnaché nettoyant une verrière inclinée", true],
+  ["veranda-interieur", "specialise", "Vérandas", "Véranda et serre vitrée", "Intérieur d'une véranda à charpente métallique et toiture vitrée", false],
+  ["verriere-voute", "specialise facades", "Verrières", "Voûte vitrée", "Voûte vitrée à structure métallique sombre vue de l'intérieur", false],
+  ["volets-roulants", "specialise", "Volets roulants", "Volets roulants de façade", "Trois volets roulants fermés sur une façade claire", false],
+  ["cordes-blanc", "cordes hauteur facades", "Travaux sur cordes", "Façade claire en binôme", "Deux cordistes nettoyant la façade claire d'un bâtiment", false],
+  ["mur-rideau-aerien", "cordes hauteur", "Travaux sur cordes", "Mur-rideau vu de haut", "Vue plongeante sur deux cordistes le long d'un vaste mur-rideau", true],
+  ["vitre-perche-longue", "vitres hauteur", "Perche télescopique", "Vitrage haut depuis le sol", "Intervenant nettoyant un vitrage en hauteur à l'aide d'une perche", false],
 ];
 
 const cats = [
   ["tout", "Tout"], ["drone", "Drone"], ["facades", "Façades"], ["vitres", "Vitres"],
   ["hauteur", "Travaux en hauteur"], ["cordes", "Cordes"], ["batiments", "Bâtiments professionnels"],
+  ["specialise", "Spécialisé"],
 ];
 
 const body = `
@@ -149,7 +157,7 @@ const body = `
         <div class="btn-row" style="margin-top:2.2rem">${btn("Soumettre votre bâtiment", "/contact/")}${btn("Voir nos méthodes", "/services/", "btn--ghost")}</div>
       </div>
       <div class="rv" style="--i:1">
-        <figure class="edit__fig reveal-img">${img("equipe-chantier", "Intervenant en équipement de protection sur un chantier", { sizes: "(max-width:899px) 100vw, 40vw" })}<figcaption>Préparation et équipement de protection individuelle</figcaption></figure>
+        <figure class="edit__fig reveal-img">${img("vitrine-raclette", "Nettoyage à la raclette de la vitrine d'un commerce", { sizes: "(max-width:899px) 100vw, 40vw" })}<figcaption>Vitrine commerciale — nettoyage à la raclette</figcaption></figure>
       </div>
     </div>
   </div>

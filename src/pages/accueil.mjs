@@ -217,9 +217,9 @@ ${blocZones()}
     <div class="mosaic rv">
       <figure>${img("real-01", "Laveur de vitres descendant en rappel le long d'une façade vitrée", { sizes: "(max-width:899px) 50vw, 50vw" })}<figcaption>Travaux sur cordes</figcaption></figure>
       <figure>${img("vitre-nettoyage", "Intervenants nettoyant les vitrages d'un bâtiment moderne en verre", { sizes: "(max-width:899px) 50vw, 50vw" })}<figcaption>Vitrages en hauteur</figcaption></figure>
-      <figure>${img("real-12", "Drone professionnel en vol à la lumière dorée du soir", { sizes: "(max-width:899px) 50vw, 34vw" })}<figcaption>Drone</figcaption></figure>
-      <figure>${img("verre-gouttes", "Surface vitrée couverte de gouttes d'eau après rinçage", { sizes: "(max-width:899px) 50vw, 17vw" })}<figcaption>Vitrerie</figcaption></figure>
-      <figure>${img("facade-detail-3", "Gratte-ciel contemporain à façade de verre en gradins", { sizes: "(max-width:899px) 50vw, 34vw" })}<figcaption>Façades vitrées</figcaption></figure>
+      <figure>${img("solaire-brosse", "Nettoyage de panneaux photovoltaïques à la brosse à manche long", { sizes: "(max-width:899px) 50vw, 34vw" })}<figcaption>Panneaux solaires</figcaption></figure>
+      <figure>${img("volets-roulants", "Trois volets roulants fermés sur une façade", { sizes: "(max-width:899px) 50vw, 17vw" })}<figcaption>Volets roulants</figcaption></figure>
+      <figure>${img("verriere-nettoyage", "Intervenant nettoyant une verrière inclinée", { sizes: "(max-width:899px) 50vw, 34vw" })}<figcaption>Verrières</figcaption></figure>
       <figure>${img("cordes-equipe", "Laveurs de vitres au travail sur un immeuble de grande hauteur", { sizes: "(max-width:899px) 50vw, 66vw" })}<figcaption>Travail au contact</figcaption></figure>
     </div>
     <p class="note">Ces visuels illustrent les méthodes et les surfaces que nous traitons. Ils ne documentent pas de chantiers déjà réalisés par l'entreprise.</p>

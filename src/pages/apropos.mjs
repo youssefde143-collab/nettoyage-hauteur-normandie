@@ -14,7 +14,7 @@ const faq = [
 
 const body = `
 <section class="phero">
-  <div class="phero__media">${img("apropos-1-band", "Intervenant en casque de protection au sommet d'un bâtiment", { sizes: "100vw", eager: true })}</div>
+  <div class="phero__media">${img("cordes-blanc-band", "Intervenant en casque de protection au sommet d'un bâtiment", { sizes: "100vw", eager: true })}</div>
   <div class="phero__in">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span>À propos</nav>
     <p class="eyebrow">L'entreprise</p>
@@ -64,7 +64,7 @@ const body = `
         <div class="btn-row" style="margin-top:2.2rem">${btn("Nos prestations", "/services/")}${btn("Demander un devis", "/contact/", "btn--ghost")}</div>
       </div>
       <div class="rv" style="--i:1">
-        <figure class="edit__fig reveal-img">${img("equipe-casques", "Équipements de protection individuelle portés sur un chantier", { sizes: "(max-width:899px) 100vw, 40vw" })}<figcaption>Travail en hauteur — équipements et procédures</figcaption></figure>
+        <figure class="edit__fig reveal-img">${img("verriere-nettoyage", "Intervenant harnaché nettoyant une verrière inclinée", { sizes: "(max-width:899px) 100vw, 40vw" })}<figcaption>Travail en hauteur — harnais et points d'ancrage</figcaption></figure>
         <figure class="edit__fig reveal-img" style="margin-top:1.4rem">${img("facade-bas", "Contre-plongée sur un immeuble de grande hauteur", { sizes: "(max-width:899px) 100vw, 40vw" })}<figcaption>Immeubles de grande hauteur — l'accès détermine tout</figcaption></figure>
       </div>
     </div>
@@ -145,14 +145,14 @@ const body = `
 
 ${processus()}
 ${faqBlock(faq, { title: "Questions sur l'entreprise", eyebrow: "FAQ · À propos" })}
-${finalCta({ titre: "Parlons de votre bâtiment, pas de nous.", texte: "La meilleure façon de juger un prestataire technique reste de lui soumettre un cas concret. Décrivez-nous le vôtre.", cta: "Décrire mon projet", image: "apropos-1-band" })}
+${finalCta({ titre: "Parlons de votre bâtiment, pas de nous.", texte: "La meilleure façon de juger un prestataire technique reste de lui soumettre un cas concret. Décrivez-nous le vôtre.", cta: "Décrire mon projet", image: "cordes-blanc-band" })}
 `;
 
 export default {
   path: "/a-propos/",
   title: "À propos de notre entreprise | CleanVitreService",
   description: "Prestataire technique du nettoyage de vitres et de façades en hauteur : drone, travaux sur cordes et perche télescopique. Nos moyens, notre méthode et nos principes.",
-  ogImage: "apropos-1-band",
+  ogImage: "cordes-blanc-band",
   faq,
   body,
 };
