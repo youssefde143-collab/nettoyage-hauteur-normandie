@@ -1420,3 +1420,23 @@ input#parrainage{text-transform:uppercase;letter-spacing:.08em;font-family:var(-
   display:block;font-family:var(--f-display);font-size:var(--t-micro);font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);margin-bottom:.5rem;
 }
+
+/* ---------- Page d'erreur 404 ----------
+   Une liste de sorties, pas un cul-de-sac : le visiteur égaré doit pouvoir
+   repartir vers la page qu'il cherchait en un clic.                      */
+.e404{display:grid;gap:0;margin-top:var(--s-8)}
+@media(min-width:760px){.e404{grid-template-columns:1fr 1fr;column-gap:clamp(2rem,4vw,4rem)}}
+.e404__it{
+  display:grid;grid-template-columns:3rem 1fr;align-items:baseline;
+  column-gap:clamp(.9rem,1.8vw,1.4rem);row-gap:.3rem;
+  padding:clamp(1.1rem,2.2vw,1.5rem) 0;border-top:1px solid var(--c-rule);
+  color:var(--text);transition:background var(--d-panel) var(--e),padding-inline var(--d-panel) var(--e);
+}
+.e404__it:hover{background:var(--paper);padding-inline:.9rem}
+.e404__n{
+  grid-row:span 2;font-family:var(--f-display);font-size:var(--t-micro);font-weight:600;
+  letter-spacing:.14em;color:var(--c-eyebrow);
+}
+.e404__t{font-family:var(--f-display);font-size:var(--t-h4);font-weight:500;letter-spacing:-.022em}
+.e404__d{font-size:var(--t-small);color:var(--c-prose);line-height:1.5}
+.e404__it:hover .e404__t{color:var(--blue-deep)}
