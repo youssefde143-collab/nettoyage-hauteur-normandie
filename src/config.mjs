@@ -147,13 +147,13 @@ export const prestations = [
     resume: "Façades, bardages et éléments extérieurs dont l'état du support permet le nettoyage.",
     items: ["Façades de bâtiment", "Bardages", "Surfaces extérieures adaptées",
             "Panneaux publicitaires", "Volets roulants"],
-    im: "facade-detail-3", alt: "Gratte-ciel contemporain à façade de verre en gradins",
+    im: "mur-rideau-aerien", alt: "Vue plongeante sur deux cordistes le long d'un vaste mur-rideau vitré",
   },
   {
     slug: "specialise", titre: "Nettoyage spécialisé", court: "Panneaux solaires, accès difficiles",
     resume: "Panneaux solaires et photovoltaïques, et toutes les surfaces que l'on n'atteint pas simplement.",
     items: ["Panneaux solaires et photovoltaïques", "Surfaces difficiles d'accès"],
-    im: "real-04", alt: "Intervenant suspendu par cordes sur le flanc d'un bâtiment",
+    im: "solaire-brosse", alt: "Nettoyage de panneaux photovoltaïques à la brosse à manche long",
   },
 ];
 
@@ -168,17 +168,12 @@ export const methodes = [
     nom: "Perche télescopique", court: "Jusqu'aux étages hauts depuis le sol",
     phrase: "Eau purifiée et perches pour atteindre les niveaux hauts sans installation lourde.",
     apps: ["Vitrages des premiers niveaux", "Vérandas et verrières", "Vitrines commerciales", "Bâtiments bas aux abords dégagés"],
-    /* Aucune photographie disponible ne montre une perche télescopique.
-       Plutôt qu'une image de travaux sur cordes qui tromperait sur la
-       méthode, l'emplacement reste réservé jusqu'à ce que l'entreprise
-       fournisse une photographie d'intervention. */
-    im: null, attente: "Intervention à la perche télescopique",
-    alt: "", ico: "layers" },
+    im: "perche-maison", alt: "Intervenant nettoyant une fenêtre à la perche télescopique alimentée en eau, sur une maison en brique", ico: "layers" },
   { n: "03", slug: "travaux-sur-cordes", lien: "/travaux-sur-cordes/", vedette: true,
     nom: "Travaux sur cordes", court: "Accès technique au contact",
     phrase: "La corde suit la façade là où aucun engin ne passe : décrochés, surplombs, centres urbains.",
     apps: ["Immeubles de grande hauteur", "Façades à géométrie complexe", "Décrochés et surplombs", "Cœurs de ville contraints"],
-    im: "methode-cordes", pos: "78% 45%", alt: "Techniciens cordistes suspendus le long d'un immeuble", ico: "cordes" },
+    im: "cordes-blanc", alt: "Deux cordistes nettoyant la façade claire d'un bâtiment", ico: "cordes" },
   { n: "04", slug: "nettoyage-par-drone", lien: "/nettoyage-par-drone/", vedette: true,
     nom: "Nettoyage par drone", court: "Sans contact, depuis le sol",
     phrase: "Pour certaines façades difficiles d'accès, l'appareil travaille et les équipes restent au sol.",
@@ -203,7 +198,7 @@ export const clienteles = [
   { slug: "commercants", nom: "Commerçants et professionnels",
     resume: "Vitrines, enseignes et devantures, nettoyées en dehors des heures d'affluence.",
     items: ["Vitrines commerciales", "Devantures et enseignes", "Panneaux publicitaires", "Entretien régulier"],
-    im: "secteur-commerce", alt: "Entrée vitrée d'un bâtiment commercial contemporain" },
+    im: "vitrine-raclette", alt: "Nettoyage à la raclette de la vitrine vitrée d'un commerce" },
   { slug: "entreprises", nom: "Entreprises, industries et immobilier",
     resume: "Bureaux, sites de production, entrepôts et patrimoines gérés.",
     items: ["Façades et murs-rideaux", "Bardages industriels", "Verrières et lanterneaux", "Copropriétés et gestion locative"],
